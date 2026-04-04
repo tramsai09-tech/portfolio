@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Editor & Thumbnail Designer | Portfolio</title>
+</head>
+
+<body>
+  <!-- Noise Texture Overlay -->
+  <div class="noise-overlay"></div>
+
+  <div id="app">
+    <!-- Background Glowing Blobs (Moved to top for global effect) -->
+    <div class="glow-blob blob-1"></div>
+    <div class="glow-blob blob-2"></div>
+
+    <!-- About Me (Now the Landing Page) -->
+    <section id="about" class="about-section"
+      style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding-top: 0; padding-bottom: 0;">
+      <div class="about-container">
+        <!-- Left: Image -->
+        <div class="about-image-wrapper hidden slide-left">
+          <div class="about-image glass-card">
+            <!-- Premium Dark Placeholder Image to simulate mood -->
+            <img src="/Untitled.jpeg" alt="Ram Sai - Video Editor" />
+            <div class="image-glow"></div>
+          </div>
+        </div>
+
+        <!-- Right: Content -->
+        <div class="about-content hidden slide-right">
+          <h2 class="about-headline">Hi, I'm <span class="text-gradient">Ram Sai 👋</span></h2>
+          <p class="about-subheadline">I help creators turn content into growth.</p>
+          <p class="about-description">
+            Focused on short-form content that converts views into followers.<br><br>
+            Specialized in Reels, Shorts, and YouTube videos. My focus is on creating engaging edits that increase watch
+            time and high-CTR thumbnails that drive clicks.
+          </p>
+
+          <div class="skills-grid">
+            <div class="skill-badge glass-card hidden fade-up" style="--delay: 0.1s">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <img src="/icons/premiere.svg" alt="Premiere Pro" width="20"
+                  height="20" style="border-radius: 4px;">
+                <span class="skill-name">Premiere Pro</span>
+              </div>
+              <span class="skill-stars">⭐⭐⭐⭐⭐</span>
+            </div>
+            <div class="skill-badge glass-card hidden fade-up" style="--delay: 0.2s">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <img src="/icons/aftereffects.svg" alt="After Effects" width="20"
+                  height="20" style="border-radius: 4px;">
+                <span class="skill-name">After Effects</span>
+              </div>
+              <span class="skill-stars">⭐⭐⭐⭐</span>
+            </div>
+            <div class="skill-badge glass-card hidden fade-up" style="--delay: 0.3s">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <img src="/icons/photoshop.svg" alt="Photoshop" width="20" height="20" style="border-radius: 4px;">
+                <span class="skill-name">Photoshop</span>
+              </div>
+              <span class="skill-stars">⭐⭐⭐⭐⭐</span>
+            </div>
+            <div class="skill-badge glass-card hidden fade-up" style="--delay: 0.4s">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <img src="/icons/CapCut-Logo-Video-Editing-App-Icon.webp" alt="CapCut" width="20" height="20" style="border-radius: 4px;">
+                <span class="skill-name">CapCut</span>
+              </div>
+              <span class="skill-stars">⭐⭐⭐⭐⭐</span>
+            </div>
+            <div class="skill-badge glass-card hidden fade-up" style="--delay: 0.5s">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <img src="/icons/canva-transparent-icon-free-png.webp" alt="Canva" width="20" height="20" style="border-radius: 4px;">
+                <span class="skill-name">Canva</span>
+              </div>
+              <span class="skill-stars">⭐⭐⭐⭐</span>
+            </div>
+          </div>
+
+          <!-- CTAs moved from old Hero -->
+          <div class="hero-ctas hidden fade-up" style="--delay: 0.6s; margin-top: 40px; justify-content: flex-start;">
+            <a href="#work" class="btn btn-primary">View Work</a>
+            <a href="#contact" class="btn btn-secondary">Hire Me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Work -->
+    <section id="work" class="featured-work">
+      <h2 class="section-title">Featured <span class="text-gradient">Work</span></h2>
+      <div class="work-grid">
+        <!-- Item 1 -->
+        <div class="work-card glass-card">
+          <div class="work-video-wrapper">
+            <video class="hover-video" src="/videos/reel_1.mp4" loop muted playsinline
+              style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;"></video>
+          </div>
+          <div class="work-info">
+            <h3>Trending Styles</h3>
+            <span class="work-label">Reels</span>
+          </div>
+        </div>
+        <!-- Item 2 -->
+        <div class="work-card glass-card">
+          <div class="work-video-wrapper">
+            <video class="hover-video" src="/videos/7..5(!).mp4" loop muted playsinline
+              style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;"></video>
+          </div>
+          <div class="work-info">
+            <h3>Talking headshot</h3>
+            <span class="work-label">TikTok</span>
+          </div>
+        </div>
+        <!-- Item 3 -->
+        <div class="work-card glass-card">
+          <div class="work-video-wrapper">
+            <video class="hover-video" src="/videos/reel.mp4" loop muted playsinline
+              style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;"></video>
+          </div>
+          <div class="work-info">
+            <h3>Viral Hooks</h3>
+            <span class="work-label">Shorts</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Thumbnail Showcase -->
+    <section id="thumbnails" class="thumbnail-showcase">
+      <h2 class="section-title">High-CTR <span class="text-gradient">Thumbnails</span></h2>
+      <div class="thumb-grid">
+        <div class="thumb-card glass-card hidden">
+          <div class="thumb-image">
+            <img src="/thumbnials/THUMB 6.jpg" alt="Thumbnail 1"
+              style="width: 100%; height: 100%; object-fit: cover;" />
+          </div>
+          <div class="thumb-overlay">
+            <div class="thumb-metrics">
+              <span class="metric-ctr">12.5% CTR</span>
+              <span class="metric-views"></span>
+            </div>
+          </div>
+        </div>
+        <div class="thumb-card glass-card hidden">
+          <div class="thumb-image">
+            <img src="/thumbnials/RGV Thumb.jpg" alt="Thumbnail 2"
+              style="width: 100%; height: 100%; object-fit: cover;" />
+          </div>
+          <div class="thumb-overlay">
+            <div class="thumb-metrics">
+              <span class="metric-ctr">14.1% CTR</span>
+              <span class="metric-views"></span>
+            </div>
+          </div>
+        </div>
+        <div class="thumb-card glass-card hidden">
+          <div class="thumb-image">
+            <img src="/thumbnials/BEST AI TOOLS THUMB.jpg" alt="Thumbnail 3"
+              style="width: 100%; height: 100%; object-fit: cover;" />
+          </div>
+          <div class="thumb-overlay">
+            <div class="thumb-metrics">
+              <span class="metric-ctr">11.8% CTR</span>
+              <span class="metric-views"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Posters Showcase -->
+    <section id="posters" class="thumbnail-showcase">
+      <h2 class="section-title">Creative <span class="text-gradient">Posters</span></h2>
+      <div class="thumb-grid">
+        <div class="thumb-card glass-card hidden" style="aspect-ratio: 3/4;">
+          <div class="thumb-image">
+            <img src="/posters/noodels poster.jpg" alt="Poster 1"
+              style="width: 100%; height: 100%; object-fit: cover;" />
+          </div>
+          <div class="thumb-overlay">
+            <div class="thumb-metrics">
+              <span class="metric-ctr">Business</span>
+              <span class="metric-views">Posters</span>
+            </div>
+          </div>
+        </div>
+        <div class="thumb-card glass-card hidden" style="aspect-ratio: 3/4;">
+          <div class="thumb-image">
+            <img src="/posters/post(5-3).jpg" alt="Poster 2" style="width: 100%; height: 100%; object-fit: cover;" />
+          </div>
+          <div class="thumb-overlay">
+            <div class="thumb-metrics">
+              <span class="metric-ctr">Premium</span>
+              <span class="metric-views">Carousels</span>
+            </div>
+          </div>
+        </div>
+        <div class="thumb-card glass-card hidden" style="aspect-ratio: 3/4;">
+          <div class="thumb-image">
+            <img src="/posters/biryani poster.jpg" alt="Poster 3"
+              style="width: 100%; height: 100%; object-fit: cover;" />
+          </div>
+          <div class="thumb-overlay">
+            <div class="thumb-metrics">
+              <span class="metric-ctr">High</span>
+              <span class="metric-views">Conversion</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="services">
+      <h2 class="section-title">My <span class="text-gradient">Expertise</span></h2>
+      <div class="services-grid">
+        <div class="service-card glass-card hidden">
+          <div class="service-icon">✂️</div>
+          <h3>Video Editing</h3>
+          <p>High-retention editing for Shorts, Reels, and YouTube.</p>
+        </div>
+        <div class="service-card glass-card hidden">
+          <div class="service-icon">🎨</div>
+          <h3>Thumbnail Design</h3>
+          <p>Custom, high-contrast thumbnails to maximize CTR.</p>
+        </div>
+        <div class="service-card glass-card hidden">
+          <div class="service-icon">📈</div>
+          <h3>Content Strategy</h3>
+          <p>Deep analytics review and hook formulation to grow your channel.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="testimonials">
+      <h2 class="section-title">Client <span class="text-gradient">Results</span></h2>
+      <div class="testimo-grid">
+        <div class="testimo-card glass-card hidden">
+          <p class="quote">"Good work"</p>
+          <div class="client-info">
+            <div class="client-avatar" style="background: center/cover url('https://i.pravatar.cc/150?img=11');"></div>
+            <div>
+              <h4>Creator </h4>
+              <span></span>
+            </div>
+          </div>
+        </div>
+        <div class="testimo-card glass-card hidden">
+          <p class="quote">"fast and creative"</p>
+          <div class="client-info">
+            <div class="client-avatar" style="background: center/cover url('https://i.pravatar.cc/150?img=12');"></div>
+            <div>
+              <h4>Creator</h4>
+              <span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+      <div class="contact-box glass-card hidden">
+        <h2 class="section-title" style="margin-bottom: 20px;">Let’s Grow Your <span class="text-gradient">Content
+            🚀</span></h2>
+        <p class="about-text">I've spent years mastering the algorithm so you don't have to. Let's make your next video
+          go viral.</p>
+        <div class="contact-ctas">
+          <a href="https://wa.me/919985892757" target="_blank" rel="noopener noreferrer"
+            class="btn btn-primary btn-whatsapp"><span style="margin-right: 10px;">💬</span> WhatsApp Me</a>
+          <a href="mailto:tramsai09@gmail.com" class="btn btn-secondary">Gmail</a>
+          <a href="https://www.instagram.com/ram_sai___?igsh=a2d4ZTFua3I3dnd3&utm_source=qr" target="_blank"
+            rel="noopener noreferrer" class="btn btn-secondary">Instagram</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
