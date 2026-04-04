@@ -8,6 +8,15 @@
 </head>
 
 <body>
+  <!-- Force browser to start at top securely before rendering -->
+  <script>
+    window.location.hash = ''; // Clear hash if any
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+  </script>
+
   <!-- Noise Texture Overlay -->
   <div class="noise-overlay"></div>
 
@@ -272,7 +281,7 @@
         <div class="contact-ctas">
           <a href="https://wa.me/919985892757" target="_blank" rel="noopener noreferrer"
             class="btn btn-primary btn-whatsapp"><span style="margin-right: 10px;">💬</span> WhatsApp Me</a>
-          <a href="mailto:tramsai09@gmail.com" class="btn btn-secondary">Gmail</a>
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=tramsai09@gmail.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Gmail</a>
           <a href="https://www.instagram.com/ram_sai___?igsh=a2d4ZTFua3I3dnd3&utm_source=qr" target="_blank"
             rel="noopener noreferrer" class="btn btn-secondary">Instagram</a>
         </div>
