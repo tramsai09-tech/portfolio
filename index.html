@@ -4,43 +4,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Video Editor & Thumbnail Designer | Portfolio</title>
+  <title>Video Editor &amp; Thumbnail Designer | Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" />
 </head>
 
 <body>
-  <!-- Force browser to start at top securely before rendering -->
-  <script>
-    window.location.hash = ''; // Clear hash if any
-    if ('scrollRestoration' in history) {
-      history.scrollRestoration = 'manual';
-    }
-    window.scrollTo(0, 0);
-  </script>
-
-  <!-- Noise Texture Overlay -->
-  <div class="noise-overlay"></div>
-
   <div id="app">
-    <!-- Background Glowing Blobs (Moved to top for global effect) -->
-    <div class="glow-blob blob-1"></div>
-    <div class="glow-blob blob-2"></div>
+    <div class="glow-blob blob-1" aria-hidden="true"></div>
+    <div class="glow-blob blob-2" aria-hidden="true"></div>
 
-    <!-- About Me (Now the Landing Page) -->
-    <section id="about" class="about-section"
-      style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding-top: 0; padding-bottom: 0;">
+    <!-- About Me (Landing Section) -->
+    <section id="about" class="about-section">
       <div class="about-container">
-        <!-- Left: Image -->
-        <div class="about-image-wrapper hidden slide-left">
+        <div class="about-image-wrapper">
           <div class="about-image glass-card">
-            <!-- Premium Dark Placeholder Image to simulate mood -->
-            <img src="/Untitled.jpeg" alt="Ram Sai - Video Editor" />
-            <div class="image-glow"></div>
+            <img src="/profile.webp" alt="Ram Sai - Video Editor" width="800" height="1000" fetchpriority="high" decoding="async" />
+            <div class="image-glow" aria-hidden="true"></div>
           </div>
         </div>
 
-        <!-- Right: Content -->
-        <div class="about-content hidden slide-right">
-          <h2 class="about-headline">Hi, I'm <span class="text-gradient">Ram Sai 👋</span></h2>
+        <div class="about-content">
+          <h1 class="about-headline">Hi, I'm <span class="text-gradient">Ram Sai 👋</span></h1>
           <p class="about-subheadline">I help creators turn content into growth.</p>
           <p class="about-description">
             Focused on short-form content that converts views into followers.<br><br>
@@ -49,47 +36,44 @@
           </p>
 
           <div class="skills-grid">
-            <div class="skill-badge glass-card hidden fade-up" style="--delay: 0.05s">
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <img src="/icons/premiere.svg" alt="Premiere Pro" width="20"
-                  height="20" style="border-radius: 4px;">
+            <div class="skill-badge glass-card">
+              <div class="skill-header">
+                <img src="/icons/premiere.svg" alt="Premiere Pro" width="20" height="20" decoding="async" />
                 <span class="skill-name">Premiere Pro</span>
               </div>
-              <span class="skill-stars">⭐⭐⭐⭐⭐</span>
+              <span class="skill-stars" aria-label="5 out of 5 stars">⭐⭐⭐⭐⭐</span>
             </div>
-            <div class="skill-badge glass-card hidden fade-up" style="--delay: 0.1s">
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <img src="/icons/aftereffects.svg" alt="After Effects" width="20"
-                  height="20" style="border-radius: 4px;">
+            <div class="skill-badge glass-card">
+              <div class="skill-header">
+                <img src="/icons/aftereffects.svg" alt="After Effects" width="20" height="20" decoding="async" />
                 <span class="skill-name">After Effects</span>
               </div>
-              <span class="skill-stars">⭐⭐⭐⭐</span>
+              <span class="skill-stars" aria-label="4 out of 5 stars">⭐⭐⭐⭐</span>
             </div>
-            <div class="skill-badge glass-card hidden fade-up" style="--delay: 0.15s">
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <img src="/icons/photoshop.svg" alt="Photoshop" width="20" height="20" style="border-radius: 4px;">
+            <div class="skill-badge glass-card">
+              <div class="skill-header">
+                <img src="/icons/photoshop.svg" alt="Photoshop" width="20" height="20" decoding="async" />
                 <span class="skill-name">Photoshop</span>
               </div>
-              <span class="skill-stars">⭐⭐⭐⭐⭐</span>
+              <span class="skill-stars" aria-label="5 out of 5 stars">⭐⭐⭐⭐⭐</span>
             </div>
-            <div class="skill-badge glass-card hidden fade-up" style="--delay: 0.2s">
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <img src="/icons/CapCut-Logo-Video-Editing-App-Icon.webp" alt="CapCut" width="20" height="20" style="border-radius: 4px;">
+            <div class="skill-badge glass-card">
+              <div class="skill-header">
+                <img src="/icons/capcut.webp" alt="CapCut" width="20" height="20" decoding="async" />
                 <span class="skill-name">CapCut</span>
               </div>
-              <span class="skill-stars">⭐⭐⭐⭐⭐</span>
+              <span class="skill-stars" aria-label="5 out of 5 stars">⭐⭐⭐⭐⭐</span>
             </div>
-            <div class="skill-badge glass-card hidden fade-up" style="--delay: 0.25s">
-              <div style="display: flex; align-items: center; gap: 8px;">
-                <img src="/icons/canva-transparent-icon-free-png.webp" alt="Canva" width="20" height="20" style="border-radius: 4px;">
+            <div class="skill-badge glass-card">
+              <div class="skill-header">
+                <img src="/icons/canva.webp" alt="Canva" width="20" height="20" decoding="async" />
                 <span class="skill-name">Canva</span>
               </div>
-              <span class="skill-stars">⭐⭐⭐⭐</span>
+              <span class="skill-stars" aria-label="4 out of 5 stars">⭐⭐⭐⭐</span>
             </div>
           </div>
 
-          <!-- CTAs moved from old Hero -->
-          <div class="hero-ctas hidden fade-up" style="--delay: 0.3s; margin-top: 40px; justify-content: flex-start;">
+          <div class="hero-ctas about-ctas">
             <a href="#work" class="btn btn-primary">View Work</a>
             <a href="#contact" class="btn btn-secondary">Hire Me</a>
           </div>
@@ -99,35 +83,32 @@
 
     <!-- Featured Work -->
     <section id="work" class="featured-work">
-      <h2 class="section-title">Featured <span class="text-gradient">Work</span></h2>
+      <h2 class="section-title hidden">Featured <span class="text-gradient">Work</span></h2>
       <div class="work-grid">
-        <!-- Item 1 -->
-        <div class="work-card glass-card">
+        <div class="work-card glass-card hidden">
           <div class="work-video-wrapper">
-            <video class="hover-video" src="/videos/reel_1.mp4" loop muted playsinline preload="metadata"
-              style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;"></video>
+            <video class="hover-video" data-src="/videos/reel_1.mp4" poster="/videos/reel_1-poster.webp"
+              width="720" height="1280" loop muted playsinline preload="none" aria-label="Trending Styles Reel"></video>
           </div>
           <div class="work-info">
             <h3>Trending Styles</h3>
             <span class="work-label">Reels</span>
           </div>
         </div>
-        <!-- Item 2 -->
-        <div class="work-card glass-card">
+        <div class="work-card glass-card hidden">
           <div class="work-video-wrapper">
-            <video class="hover-video" src="/videos/7-5.mp4" loop muted playsinline preload="metadata"
-              style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;"></video>
+            <video class="hover-video" data-src="/videos/7-5.mp4" poster="/videos/7-5-poster.webp"
+              width="720" height="1280" loop muted playsinline preload="none" aria-label="Talking headshot TikTok"></video>
           </div>
           <div class="work-info">
             <h3>Talking headshot</h3>
             <span class="work-label">TikTok</span>
           </div>
         </div>
-        <!-- Item 3 -->
-        <div class="work-card glass-card">
+        <div class="work-card glass-card hidden">
           <div class="work-video-wrapper">
-            <video class="hover-video" src="/videos/reel.mp4" loop muted playsinline preload="metadata"
-              style="width: 100%; height: 100%; object-fit: cover; border-radius: inherit;"></video>
+            <video class="hover-video" data-src="/videos/reel.mp4" poster="/videos/reel-poster.webp"
+              width="720" height="1280" loop muted playsinline preload="none" aria-label="Viral Hooks Short"></video>
           </div>
           <div class="work-info">
             <h3>Viral Hooks</h3>
@@ -139,12 +120,11 @@
 
     <!-- Thumbnail Showcase -->
     <section id="thumbnails" class="thumbnail-showcase">
-      <h2 class="section-title">High-CTR <span class="text-gradient">Thumbnails</span></h2>
+      <h2 class="section-title hidden">High-CTR <span class="text-gradient">Thumbnails</span></h2>
       <div class="thumb-grid">
         <div class="thumb-card glass-card hidden">
           <div class="thumb-image">
-            <img src="/thumbnials/THUMB-6.jpg" alt="Thumbnail 1"
-              style="width: 100%; height: 100%; object-fit: cover;" />
+            <img src="/thumbnails/thumb-6.webp" alt="High-CTR Thumbnail 1" width="800" height="450" loading="lazy" decoding="async" />
           </div>
           <div class="thumb-overlay">
             <div class="thumb-metrics">
@@ -155,8 +135,7 @@
         </div>
         <div class="thumb-card glass-card hidden">
           <div class="thumb-image">
-            <img src="/thumbnials/RGV-Thumb.jpg" alt="Thumbnail 2"
-              style="width: 100%; height: 100%; object-fit: cover;" />
+            <img src="/thumbnails/rgv-thumb.webp" alt="High-CTR Thumbnail 2" width="800" height="450" loading="lazy" decoding="async" />
           </div>
           <div class="thumb-overlay">
             <div class="thumb-metrics">
@@ -167,8 +146,7 @@
         </div>
         <div class="thumb-card glass-card hidden">
           <div class="thumb-image">
-            <img src="/thumbnials/BEST-AI-TOOLS-THUMB.jpg" alt="Thumbnail 3"
-              style="width: 100%; height: 100%; object-fit: cover;" />
+            <img src="/thumbnails/best-ai-tools.webp" alt="Best AI Tools Thumbnail" width="800" height="450" loading="lazy" decoding="async" />
           </div>
           <div class="thumb-overlay">
             <div class="thumb-metrics">
@@ -182,12 +160,11 @@
 
     <!-- Posters Showcase -->
     <section id="posters" class="thumbnail-showcase">
-      <h2 class="section-title">Creative <span class="text-gradient">Posters</span></h2>
+      <h2 class="section-title hidden">Creative <span class="text-gradient">Posters</span></h2>
       <div class="thumb-grid">
-        <div class="thumb-card glass-card hidden" style="aspect-ratio: 3/4;">
+        <div class="thumb-card poster-card glass-card hidden">
           <div class="thumb-image">
-            <img src="/posters/noodels-poster.jpg" alt="Poster 1"
-              style="width: 100%; height: 100%; object-fit: cover;" />
+            <img src="/posters/noodels-poster.webp" alt="Noodles Business Poster" width="720" height="900" loading="lazy" decoding="async" />
           </div>
           <div class="thumb-overlay">
             <div class="thumb-metrics">
@@ -196,9 +173,9 @@
             </div>
           </div>
         </div>
-        <div class="thumb-card glass-card hidden" style="aspect-ratio: 3/4;">
+        <div class="thumb-card poster-card glass-card hidden">
           <div class="thumb-image">
-            <img src="/posters/post(5-3).jpg" alt="Poster 2" style="width: 100%; height: 100%; object-fit: cover;" />
+            <img src="/posters/post-5-3.webp" alt="Premium Carousel Poster" width="720" height="900" loading="lazy" decoding="async" />
           </div>
           <div class="thumb-overlay">
             <div class="thumb-metrics">
@@ -207,10 +184,9 @@
             </div>
           </div>
         </div>
-        <div class="thumb-card glass-card hidden" style="aspect-ratio: 3/4;">
+        <div class="thumb-card poster-card glass-card hidden">
           <div class="thumb-image">
-            <img src="/posters/biryani-poster.jpg" alt="Poster 3"
-              style="width: 100%; height: 100%; object-fit: cover;" />
+            <img src="/posters/biryani-poster.webp" alt="Biryani Conversion Poster" width="720" height="900" loading="lazy" decoding="async" />
           </div>
           <div class="thumb-overlay">
             <div class="thumb-metrics">
@@ -224,20 +200,20 @@
 
     <!-- Services -->
     <section id="services" class="services">
-      <h2 class="section-title">My <span class="text-gradient">Expertise</span></h2>
+      <h2 class="section-title hidden">My <span class="text-gradient">Expertise</span></h2>
       <div class="services-grid">
         <div class="service-card glass-card hidden">
-          <div class="service-icon">✂️</div>
+          <div class="service-icon" aria-hidden="true">✂️</div>
           <h3>Video Editing</h3>
           <p>High-retention editing for Shorts, Reels, and YouTube.</p>
         </div>
         <div class="service-card glass-card hidden">
-          <div class="service-icon">🎨</div>
+          <div class="service-icon" aria-hidden="true">🎨</div>
           <h3>Thumbnail Design</h3>
           <p>Custom, high-contrast thumbnails to maximize CTR.</p>
         </div>
         <div class="service-card glass-card hidden">
-          <div class="service-icon">📈</div>
+          <div class="service-icon" aria-hidden="true">📈</div>
           <h3>Content Strategy</h3>
           <p>Deep analytics review and hook formulation to grow your channel.</p>
         </div>
@@ -246,14 +222,14 @@
 
     <!-- Testimonials -->
     <section id="testimonials" class="testimonials">
-      <h2 class="section-title">Client <span class="text-gradient">Results</span></h2>
+      <h2 class="section-title hidden">Client <span class="text-gradient">Results</span></h2>
       <div class="testimo-grid">
         <div class="testimo-card glass-card hidden">
           <p class="quote">"Good work"</p>
           <div class="client-info">
-            <div class="client-avatar" style="background: center/cover url('https://i.pravatar.cc/150?img=11');"></div>
+            <div class="client-avatar" aria-hidden="true">C1</div>
             <div>
-              <h4>Creator </h4>
+              <h4>Creator</h4>
               <span></span>
             </div>
           </div>
@@ -261,7 +237,7 @@
         <div class="testimo-card glass-card hidden">
           <p class="quote">"fast and creative"</p>
           <div class="client-info">
-            <div class="client-avatar" style="background: center/cover url('https://i.pravatar.cc/150?img=12');"></div>
+            <div class="client-avatar" aria-hidden="true">C2</div>
             <div>
               <h4>Creator</h4>
               <span></span>
@@ -274,14 +250,14 @@
     <!-- Contact -->
     <section id="contact" class="contact">
       <div class="contact-box glass-card hidden">
-        <h2 class="section-title" style="margin-bottom: 20px;">Let’s Grow Your <span class="text-gradient">Content
-            🚀</span></h2>
+        <h2 class="section-title contact-title hidden">Let’s Grow Your <span class="text-gradient">Content 🚀</span></h2>
         <p class="about-text">I've spent years mastering the algorithm so you don't have to. Let's make your next video
           go viral.</p>
         <div class="contact-ctas">
           <a href="https://wa.me/919985892757" target="_blank" rel="noopener noreferrer"
-            class="btn btn-primary btn-whatsapp"><span style="margin-right: 10px;">💬</span> WhatsApp Me</a>
-          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=tramsai09@gmail.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Gmail</a>
+            class="btn btn-primary btn-whatsapp"><span class="btn-icon" aria-hidden="true">💬</span> WhatsApp Me</a>
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=tramsai09@gmail.com" target="_blank"
+            rel="noopener noreferrer" class="btn btn-secondary">Gmail</a>
           <a href="https://www.instagram.com/ram_sai___?igsh=a2d4ZTFua3I3dnd3&utm_source=qr" target="_blank"
             rel="noopener noreferrer" class="btn btn-secondary">Instagram</a>
         </div>

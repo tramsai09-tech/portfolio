@@ -1,77 +1,112 @@
 import './style.css';
 
 document.addEventListener('DOMContentLoaded', () => {
-    console.log("Portfolio app loaded successfully.");
-
-    // Force scroll to top on load to prevent jumping to the bottom
-    if ('scrollRestoration' in history) {
-        history.scrollRestoration = 'manual';
-    }
-    window.scrollTo(0, 0);
-
-    // Select dynamic elements not hard-coded with 'hidden' yet
-    const extraElements = document.querySelectorAll('.work-card, .hero-content, .section-title');
-    extraElements.forEach(el => el.classList.add('hidden'));
-
-    // Intersection Observer for Scroll Animations
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
+    // Intersection Observer for below-the-fold scroll reveals
+    const revealObserver = new IntersectionObserver(
+        (entries) => {
+            for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
                 entry.target.classList.add('show');
-                // Unobserve for performance after revealing once
-                observer.unobserve(entry.target);
+                revealObserver.unobserve(entry.target);
+            }
+        },
+        {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px',
+        }
+    );
+
+    document.querySelectorAll('.hidden').forEach((el) => revealObserver.observe(el));
+
+    // Lazy-loaded video playback: 0 video bytes on initial load;
+    // hydrate src when scrolled near #work, then play on hover (desktop) or in view/tap.
+    const hoverVideos = document.querySelectorAll('.hover-video');
+    const loadVideo = (video) => {
+        if (!video.src && video.dataset.src) {
+            video.preload = 'metadata';
+            video.src = video.dataset.src;
+            video.load();
+        }
+    };
+
+    const pauseOthers = (activeVideo) => {
+        hoverVideos.forEach((video) => {
+            if (video !== activeVideo && !video.paused) {
+                video.pause();
             }
         });
-    }, {
-        threshold: 0.1,
-        rootMargin: "0px 0px -50px 0px"
-    });
+    };
 
-    const hiddenElements = document.querySelectorAll('.hidden');
-    hiddenElements.forEach((el) => observer.observe(el));
+    const hydrateObserver = new IntersectionObserver(
+        (entries) => {
+            for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                loadVideo(entry.target);
+                hydrateObserver.unobserve(entry.target);
+            }
+        },
+        { rootMargin: '300px 0px' }
+    );
 
-    // Video Hover Playback Logic
-    const hoverVideos = document.querySelectorAll('.hover-video');
-    
-    // Check if device supports hover interactions
-    const supportsHover = window.matchMedia("(any-hover: hover)").matches;
+    hoverVideos.forEach((video) => hydrateObserver.observe(video));
+
+    const supportsHover = window.matchMedia('(any-hover: hover)').matches;
 
     if (supportsHover) {
-        // Desktop: Play on hover
         hoverVideos.forEach((video) => {
-            video.addEventListener('mouseenter', () => {
-                video.play().catch(e => console.error("Video playback failed on hover:", e));
+            const card = video.closest('.work-card') || video;
+            card.addEventListener('mouseenter', () => {
+                loadVideo(video);
+                video.play().catch(() => {});
             });
-            video.addEventListener('mouseleave', () => {
+            card.addEventListener('mouseleave', () => {
                 video.pause();
+            });
+            video.addEventListener('click', () => {
+                loadVideo(video);
+                if (video.paused) {
+                    pauseOthers(video);
+                    video.play().catch(() => {});
+                } else {
+                    video.pause();
+                }
             });
         });
     } else {
-        // Mobile / Touch devices: Play automatically when in view
-        const videoObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.play().catch(e => console.log("Video autoplay failed:", e));
-                } else {
-                    entry.target.pause();
+        const videoObserver = new IntersectionObserver(
+            (entries) => {
+                for (const entry of entries) {
+                    const video = entry.target;
+                    if (entry.isIntersecting) {
+                        loadVideo(video);
+                        pauseOthers(video);
+                        video.play().catch(() => {});
+                    } else {
+                        video.pause();
+                    }
                 }
-            });
-        }, {
-            threshold: 0.3 // Play when 30% of the video is visible
-        });
+            },
+            { threshold: 0.3 }
+        );
 
         hoverVideos.forEach((video) => {
-            video.autoplay = true; // Fallback
             videoObserver.observe(video);
-            
-            // Allow tap to toggle play/pause as a fallback
             video.addEventListener('click', () => {
+                loadVideo(video);
                 if (video.paused) {
-                    video.play().catch(e => console.log("Play failed:", e));
+                    pauseOthers(video);
+                    video.play().catch(() => {});
                 } else {
                     video.pause();
                 }
             });
         });
     }
+
+    // Pause active videos when tab goes to background
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+            hoverVideos.forEach((video) => video.pause());
+        }
+    });
 });
