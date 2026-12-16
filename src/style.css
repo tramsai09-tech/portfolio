@@ -48,12 +48,6 @@ section {
   position: relative;
 }
 
-/* Defer layout and paint of off-screen sections until scrolled near */
-section:not(#about) {
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 650px;
-}
-
 /* --- Typography Utilities --- */
 h1,
 h2,
@@ -229,6 +223,40 @@ h6 {
   object-fit: cover;
   border-radius: inherit;
   display: block;
+}
+
+.personal-work .work-card {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: rgba(15, 18, 24, 0.85);
+}
+
+.personal-embed-wrapper {
+  width: 100%;
+  height: 600px;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  background: transparent;
+}
+
+.instagram-embed {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: inherit;
+  display: block;
+  background: transparent;
+}
+
+.work-link {
+  text-decoration: none;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.work-link:hover {
+  border-color: var(--accent-cyan);
+  background: rgba(0, 194, 255, 0.12);
 }
 
 .work-info {
@@ -478,8 +506,8 @@ h6 {
 /* --- Scroll Animations (below the fold only) --- */
 .hidden {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.5s ease-out, transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transform: translateY(14px);
+  transition: opacity 0.35s ease-out, transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .show {

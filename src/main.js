@@ -11,8 +11,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         },
         {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px',
+            threshold: 0.05,
+            rootMargin: '0px 0px 60px 0px',
         }
     );
 
@@ -49,6 +49,26 @@ document.addEventListener('DOMContentLoaded', () => {
     );
 
     hoverVideos.forEach((video) => hydrateObserver.observe(video));
+
+    // Lazy-hydrate Instagram embed previews only when scrolled near #personal-work
+    const embedFrames = document.querySelectorAll('.instagram-embed[data-src]');
+    if (embedFrames.length > 0) {
+        const embedObserver = new IntersectionObserver(
+            (entries) => {
+                for (const entry of entries) {
+                    if (!entry.isIntersecting) continue;
+                    const frame = entry.target;
+                    if (!frame.src && frame.dataset.src) {
+                        frame.src = frame.dataset.src;
+                    }
+                    embedObserver.unobserve(frame);
+                }
+            },
+            { rootMargin: '400px 0px' }
+        );
+
+        embedFrames.forEach((frame) => embedObserver.observe(frame));
+    }
 
     const supportsHover = window.matchMedia('(any-hover: hover)').matches;
 
